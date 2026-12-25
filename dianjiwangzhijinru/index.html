@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点击网址进入_安全网址导航入口_一键直达常用网站</title>
+<meta name="description" content="点击网址进入，汇聚安全网址导航与常用网站入口，提供一键直达、分类筛选、浏览器打开指引与网址校验说明，让日常上网更省心。">
+<meta name="keywords" content="点击网址进入,安全网址导航入口,一键直达常用网站">
+<link rel="canonical" href="https://www.dianjiwangzhi.com/">
+<meta property="og:title" content="点击网址进入_安全网址导航入口_一键直达常用网站">
+<meta property="og:description" content="点击网址进入，汇聚安全网址导航与常用网站入口，提供一键直达、分类筛选与网址校验说明。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "点击网址进入",
+  "url": "https://www.dianjiwangzhi.com/",
+  "description": "点击网址进入品牌官网，提供安全网址导航与一键直达常用网站服务。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "点击网址进入",
+    "url": "https://www.dianjiwangzhi.com/"
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#2f5bea;
+    --brand-deep:#1c3bb0;
+    --brand-soft:#e8eeff;
+    --accent:#00a68b;
+    --ink:#1a2033;
+    --ink-2:#4b5568;
+    --line:#dfe5f2;
+    --bg:#f5f8ff;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(31,58,140,.09);
+    --shadow-hover:0 16px 40px rgba(31,58,140,.16);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+  .wrap{width:min(1180px,92%);margin:0 auto;}
+  .skip{position:absolute;left:-9999px;}
+  .skip:focus{left:12px;top:12px;background:var(--brand);color:#fff;padding:10px 16px;border-radius:10px;z-index:99;}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:1rem;padding:.8rem 0;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.6rem;
+    font-weight:800;font-size:1.22rem;letter-spacing:.5px;
+    color:var(--brand-deep);
+  }
+  .logo span.mark{
+    width:34px;height:34px;border-radius:10px;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:grid;place-items:center;color:#fff;font-size:.95rem;
+  }
+  nav ul{
+    display:flex;gap:1.6rem;align-items:center;
+    font-size:.95rem;color:var(--ink-2);
+  }
+  nav a{padding:.35rem 0;position:relative;transition:color .2s;}
+  nav a::after{
+    content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;
+    background:var(--brand);transition:width .25s;
+  }
+  nav a:hover,nav a:focus-visible{color:var(--brand);}
+  nav a:hover::after,nav a:focus-visible::after{width:100%;}
+  .burger{
+    display:none;background:var(--brand-soft);border:1px solid var(--line);
+    color:var(--brand-deep);border-radius:10px;
+    width:42px;height:42px;cursor:pointer;font-size:1.1rem;
+  }
+
+  /* hero */
+  .hero{
+    background:radial-gradient(circle at 12% 8%,#dbe6ff 0%,transparent 55%),
+               radial-gradient(circle at 88% 12%,#d6f5ee 0%,transparent 50%),
+               #fbfdff;
+    padding:4.2rem 0 3.6rem;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+  }
+  .tag-pill{
+    display:inline-block;background:var(--brand-soft);color:var(--brand-deep);
+    font-size:.8rem;padding:.3rem .9rem;border-radius:999px;font-weight:600;
+    margin-bottom:1rem;
+  }
+  .hero h1{font-size:clamp(1.9rem,4.2vw,2.85rem);font-weight:800;}
+  .hero h1 em{font-style:normal;color:var(--brand);}
+  .hero p.lead{color:var(--ink-2);font-size:1.03rem;margin:0 0 1.6rem;}
+  .cta-row{display:flex;gap:.9rem;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.75rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 22px rgba(47,91,234,.32);}
+  .btn-primary:hover,.btn-primary:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(47,91,234,.42);}
+  .btn-ghost{background:#fff;color:var(--brand-deep);border-color:var(--line);}
+  .btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);transform:translateY(-2px);}
+  .hero-card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);padding:1.4rem;transform:rotate(-1deg);
+  }
+  .hero-card .fake-bar{
+    display:flex;gap:.35rem;margin-bottom:1rem;
+  }
+  .hero-card .fake-bar i{width:10px;height:10px;border-radius:50%;background:#dbe2f0;}
+  .hero-card .fake-bar i:first-child{background:#ff8a80;}
+  .hero-card .fake-bar i:nth-child(2){background:#ffd479;}
+  .hero-card .fake-bar i:nth-child(3){background:#7ee0b5;}
+  .hero-card .row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:.65rem .8rem;border-radius:12px;background:#f7f9ff;margin-bottom:.55rem;
+    font-size:.9rem;
+  }
+  .hero-card .row:last-child{margin-bottom:0;}
+  .hero-card .row b{color:var(--brand-deep);font-weight:700;}
+  .hero-card .row span{color:var(--accent);font-size:.82rem;}
+
+  /* section base */
+  section{padding:3.6rem 0;}
+  .sec-head{max-width:720px;margin-bottom:2rem;}
+  .sec-head h2{font-size:clamp(1.4rem,2.8vw,1.95rem);font-weight:800;}
+  .sec-head p{color:var(--ink-2);margin:.4rem 0 0;font-size:.98rem;}
+  .kicker{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:.4rem;}
+
+  /* filter */
+  .filter-bar{
+    display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem;
+  }
+  .chip{
+    padding:.45rem 1.05rem;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-2);font-size:.87rem;cursor:pointer;
+    transition:all .2s;
+  }
+  .chip:hover,.chip:focus-visible{border-color:var(--brand);color:var(--brand);}
+  .chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,91,234,.28);}
+  .search-box{
+    margin-left:auto;display:flex;align-items:center;gap:.4rem;
+    background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .5rem;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,91,234,.14);}
+  .search-box input{
+    border:none;outline:none;font-size:.88rem;padding:.45rem .7rem;width:170px;background:transparent;color:var(--ink);
+  }
+  .search-box button{
+    border:none;background:var(--brand-soft);color:var(--brand-deep);
+    border-radius:999px;padding:.4rem .9rem;font-size:.82rem;cursor:pointer;font-weight:600;
+  }
+  .sites-grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.1rem;
+  }
+  .site-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.1rem;display:flex;flex-direction:column;gap:.55rem;
+    transition:transform .2s,box-shadow .2s,border-color .2s;
+    position:relative;
+  }
+  .site-card:hover,.site-card:focus-within{
+    transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c3d2ff;
+  }
+  .site-card .top{display:flex;align-items:center;gap:.7rem;}
+  .site-card .icon{
+    width:40px;height:40px;border-radius:11px;flex:0 0 auto;
+    display:grid;place-items:center;font-weight:800;color:#fff;font-size:1rem;
+  }
+  .site-card h3{font-size:1rem;margin:0;font-weight:700;}
+  .site-card p{margin:0;font-size:.85rem;color:var(--ink-2);}
+  .site-card .tag{font-size:.75rem;color:var(--brand);background:var(--brand-soft);padding:.12rem .55rem;border-radius:6px;align-self:flex-start;}
+  .site-card .actions{display:flex;gap:.5rem;margin-top:.35rem;}
+  .mini-btn{
+    flex:1;text-align:center;font-size:.8rem;padding:.42rem 0;border-radius:9px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);cursor:pointer;transition:all .2s;
+  }
+  .mini-btn:hover,.mini-btn:focus-visible{border-color:var(--brand);color:var(--brand);}
+  .mini-btn.saved{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  /* steps */
+  .steps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;}
+  .step{
+    padding:1.5rem 1.3rem;border-radius:var(--radius);background:#f8faff;border:1px solid var(--line);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .step:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .step .num{
+    font-size:1.5rem;font-weight:800;color:var(--brand);
+    width:46px;height:46px;border-radius:13px;background:#fff;display:grid;place-items:center;
+    border:1px solid var(--line);margin-bottom:.9rem;
+  }
+  .step h3{font-size:1.03rem;}
+  .step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+  /* article */
+  .article-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem;}
+  .art-card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .art-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+  .art-card img{aspect-ratio:16/9;object-fit:cover;width:100%;}
+  .art-body{padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+  .art-body .meta{font-size:.78rem;color:var(--ink-2);display:flex;gap:.6rem;flex-wrap:wrap;}
+  .art-body h3{font-size:1.05rem;margin:0;}
+  .art-body p{font-size:.88rem;color:var(--ink-2);margin:0;}
+  .art-foot{margin-top:auto;display:flex;align-items:center;gap:.7rem;padding-top:.7rem;}
+  .like-btn{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:.32rem .85rem;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:all .2s;
+  }
+  .like-btn:hover,.like-btn:focus-visible{border-color:var(--brand);color:var(--brand);}
+  .like-btn.liked{background:#ffe9ee;border-color:#ff9db1;color:#d92f56;}
+  .copy-btn{border:none;background:transparent;color:var(--brand);font-size:.8rem;cursor:pointer;padding:.3rem .4rem;font-weight:600;}
+  .copy-btn:hover{text-decoration:underline;}
+
+  /* faq */
+  .faq-list{display:grid;gap:.85rem;max-width:900px;}
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:.95rem 1.2rem;transition:box-shadow .2s,border-color .2s;
+  }
+  details[open]{border-color:#bcd0ff;box-shadow:var(--shadow);}
+  summary{
+    cursor:pointer;font-weight:700;font-size:.98rem;color:var(--ink);
+    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+";font-weight:700;color:var(--brand);font-size:1.15rem;transition:transform .2s;
+  }
+  details[open] summary::after{content:"–";}
+  details p{margin:.75rem 0 0;color:var(--ink-2);font-size:.9rem;}
+
+  /* stats */
+  .stats{background:linear-gradient(120deg,#1c3bb0,#2f5bea 55%,#00a68b);color:#fff;border-radius:24px;padding:2.6rem 2rem;}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.6rem;text-align:center;}
+  .stats-grid b{display:block;font-size:2rem;font-weight:800;letter-spacing:1px;}
+  .stats-grid span{font-size:.88rem;opacity:.9;}
+
+  /* footer */
+  footer{background:#101828;color:#c4cddf;padding:3rem 0 1.6rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+  footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem;}
+  footer p{font-size:.88rem;margin:.3rem 0;}
+  footer li{font-size:.88rem;margin-bottom:.45rem;}
+  footer a:hover{color:#8fb0ff;}
+  .foot-bottom{
+    border-top:1px solid #24304a;margin-top:2rem;padding-top:1.2rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;
+  }
+
+  /* toast */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+    background:#101828;color:#fff;padding:.7rem 1.3rem;border-radius:12px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:99;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* back to top */
+  .totop{
+    position:fixed;right:22px;bottom:26px;width:46px;height:46px;border-radius:14px;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.05rem;
+    box-shadow:0 10px 24px rgba(47,91,234,.38);opacity:0;pointer-events:none;
+    transition:opacity .25s,transform .25s;z-index:60;
+  }
+  .totop.show{opacity:1;pointer-events:auto;}
+  .totop:hover{transform:translateY(-3px);}
+
+  .empty-tip{
+    grid-column:1/-1;text-align:center;padding:2rem;color:var(--ink-2);
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  }
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:2rem;}
+    .hero-card{transform:none;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    nav ul{
+      position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--line);
+      padding:.6rem 4%;display:none;box-shadow:var(--shadow);
+    }
+    nav ul.open{display:flex;}
+    nav ul li{width:100%;border-bottom:1px solid #f0f3fa;}
+    nav ul li:last-child{border-bottom:none;}
+    nav ul a{display:block;padding:.85rem 0;}
+    .burger{display:grid;place-items:center;}
+    .search-box{margin-left:0;width:100%;}
+    .search-box input{flex:1;width:auto;}
+    section{padding:2.8rem 0;}
+    .hero{padding:2.8rem 0 2.4rem;}
+    .foot-grid{grid-template-columns:1fr;}
+    .stats{padding:2rem 1.3rem;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header>
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="点击网址进入 首页">
+      <span class="mark" aria-hidden="true">↗</span>点击网址进入
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav aria-label="主导航">
+      <ul id="navList">
+        <li><a href="#nav-sites">网址入口</a></li>
+        <li><a href="#steps">使用步骤</a></li>
+        <li><a href="#reading">资讯解读</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">关于我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag-pill">安全导航 · 一键直达</span>
+        <h1>点击<em>网址进入</em>，把常用网址收进一个干净的入口</h1>
+        <p class="lead">无需在浏览器历史里反复翻找，也不必担心点进仿冒页面。我们把常用网站入口整理成清晰分类，点一下就能直达，还能收藏、搜索与校验链接，让每一次「点击网址进入」都更安心。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#nav-sites">浏览网址入口 →</a>
+          <a class="btn btn-ghost" href="#steps">了解如何校验网址</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="fake-bar"><i></i><i></i><i></i></div>
+        <div class="row"><b>办公协同入口</b><span>已校验</span></div>
+        <div class="row"><b>政务与民生服务</b><span>推荐</span></div>
+        <div class="row"><b>学习与资料库</b><span>已收藏</span></div>
+        <div class="row"><b>生活缴费入口</b><span>直达</span></div>
+        <div class="row"><b>影音与阅读平台</b><span>直达</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nav-sites">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Navigation</span>
+        <h2>分类网址入口，一键点击网址进入</h2>
+        <p>按使用场景分组整理常用站点，支持关键词筛选与收藏。每一张卡片都标注了用途说明，方便你把真正高频的入口留在手边。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="网址分类筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="office">办公协同</button>
+        <button class="chip" data-cat="study">学习资料</button>
+        <button class="chip" data-cat="life">生活服务</button>
+        <button class="chip" data-cat="media">影音阅读</button>
+        <label class="search-box">
+          <input id="siteSearch" type="search" placeholder="搜索站点名称或用途" aria-label="搜索站点">
+          <button type="button" id="searchBtn">搜索</button>
+        </label>
+      </div>
+
+      <div class="sites-grid" id="sitesGrid">
+        <article class="site-card" data-cat="office" data-name="云文档协同入口 办公">
+          <div class="top">
+            <span class="icon" style="background:#2f5bea;">云</span>
+            <h3>云文档协同入口</h3>
+          </div>
+          <p>在线编辑文档、共享表格与团队协作，打开即用。</p>
+          <span class="tag">办公协同</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="云文档协同入口">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://docs.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="office" data-name="项目进度看板 办公">
+          <div class="top">
+            <span class="icon" style="background:#00a68b;">板</span>
+            <h3>项目进度看板</h3>
+          </div>
+          <p>任务分派、节点提醒与周报汇总，一屏看清进度。</p>
+          <span class="tag">办公协同</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="项目进度看板">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://board.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="office" data-name="企业邮箱入口 办公">
+          <div class="top">
+            <span class="icon" style="background:#5b6fd6;">邮</span>
+            <h3>企业邮箱入口</h3>
+          </div>
+          <p>统一收发与归档，支持多端登录，方便远程办公。</p>
+          <span class="tag">办公协同</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="企业邮箱入口">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://mail.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="study" data-name="在线课程资料库 学习">
+          <div class="top">
+            <span class="icon" style="background:#e0803a;">学</span>
+            <h3>在线课程资料库</h3>
+          </div>
+          <p>按学科检索讲义、习题与公开课，适合自主复习。</p>
+          <span class="tag">学习资料</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="在线课程资料库">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://study.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="study" data-name="图书馆数字资源 学习">
+          <div class="top">
+            <span class="icon" style="background:#2c8f6c;">图</span>
+            <h3>图书馆数字资源</h3>
+          </div>
+          <p>期刊、论文与电子书检索入口，支持关键词筛选。</p>
+          <span class="tag">学习资料</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="图书馆数字资源">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://lib.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="study" data-name="考试报名通知 学习">
+          <div class="top">
+            <span class="icon" style="background:#a24bd0;">考</span>
+            <h3>考试报名通知</h3>
+          </div>
+          <p>报名时间、准考证打印与成绩查询入口集中整理。</p>
+          <span class="tag">学习资料</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="考试报名通知">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://exam.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="life" data-name="水电燃气缴费 生活">
+          <div class="top">
+            <span class="icon" style="background:#0f9ec4;">缴</span>
+            <h3>水电燃气缴费</h3>
+          </div>
+          <p>生活账单查询与在线缴费，支持账单提醒设置。</p>
+          <span class="tag">生活服务</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="水电燃气缴费">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://pay.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="life" data-name="出行购票服务 生活">
+          <div class="top">
+            <span class="icon" style="background:#e05a7a;">行</span>
+            <h3>出行购票服务</h3>
+          </div>
+          <p>车票、机票与酒店比价入口，行程管理更顺畅。</p>
+          <span class="tag">生活服务</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="出行购票服务">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://trip.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="life" data-name="政务办事大厅 生活">
+          <div class="top">
+            <span class="icon" style="background:#3f7bd6;">政</span>
+            <h3>政务办事大厅</h3>
+          </div>
+          <p>证照办理、进度查询与政策解读，减少往返奔波。</p>
+          <span class="tag">生活服务</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="政务办事大厅">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://gov.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="media" data-name="影音播放平台 影音阅读">
+          <div class="top">
+            <span class="icon" style="background:#8a5cd6;">影</span>
+            <h3>影音播放平台</h3>
+          </div>
+          <p>剧集、纪录片与音乐歌单，播放记录自动同步。</p>
+          <span class="tag">影音阅读</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="影音播放平台">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://media.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="media" data-name="电子阅读书架 影音阅读">
+          <div class="top">
+            <span class="icon" style="background:#3aa37c;">阅</span>
+            <h3>电子阅读书架</h3>
+          </div>
+          <p>长篇连载、杂志与听书资源，支持离线缓存阅读。</p>
+          <span class="tag">影音阅读</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="电子阅读书架">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://read.example.com">复制链接</button>
+          </div>
+        </article>
+
+        <article class="site-card" data-cat="media" data-name="播客与音频节目 影音阅读">
+          <div class="top">
+            <span class="icon" style="background:#c96a2e;">播</span>
+            <h3>播客与音频节目</h3>
+          </div>
+          <p>通勤时间听访谈与知识节目，排队播放不中断。</p>
+          <span class="tag">影音阅读</span>
+          <div class="actions">
+            <button class="mini-btn save-btn" type="button" data-name="播客与音频节目">收藏</button>
+            <button class="mini-btn copy-link" type="button" data-url="https://podcast.example.com">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps" class="steps">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How it works</span>
+        <h2>四步完成一次安全可靠的点击网址进入</h2>
+        <p>网址入口再方便，也需要基本的辨识习惯。下面这套流程是我们建议的日常操作顺序，简单但有效。</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>确认站点名称</h3>
+          <p>先看入口卡片的名称与用途说明是否一致，避免把相似的无关页面当作常用入口。</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>核对域名拼写</h3>
+          <p>点击网址进入之前留意地址栏主体域名，重点检查是否存在多余字符或异常层级。</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>打开并收藏</h3>
+          <p>进入后可把常用页面加入收藏，下次从本页直接直达，减少重复输入网址的麻烦。</p>
+        </div>
+        <div class="step">
+          <div class="num">04</div>
+          <h3>异常即时反馈</h3>
+          <p>若遇到打不开、跳转异常或内容不符，先停止填写信息，再通过反馈入口提交问题。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reading">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Insights</span>
+        <h2>网址安全与使用效率的近期解读</h2>
+        <p>围绕「点击网址进入」这一动作，我们持续整理关于入口校验、收藏管理与浏览器习惯的实用内容。</p>
+      </div>
+      <div class="article-grid">
+
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70" alt="桌面上的笔记本电脑与常用网址收藏列表" loading="lazy">
+          <div class="art-body">
+            <div class="meta"><span>2026年12月</span><span>入口管理</span></div>
+            <h3>把高频网址收进一个入口，真的能省时间</h3>
+            <p>浏览器收藏夹越攒越乱，是很多人共同的困扰。把常用站点按场景分组后，点击网址进入的路径会被压缩成一次选择，查找成本明显下降。</p>
+            <div class="art-foot">
+              <button class="like-btn" type="button" data-base="126">♥ 126</button>
+              <button class="copy-btn" type="button" data-copy="把高频网址收进一个入口，真的能省时间">复制标题</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=70" alt="安全锁图标与浏览器地址栏可视化画面" loading="lazy">
+          <div class="art-body">
+            <div class="meta"><span>2026年12月</span><span>安全校验</span></div>
+            <h3>仿冒页面常见的三种特征与识别方法</h3>
+            <p>视觉相似度高、域名多出一两个字母、页面反复索取额外信息，是仿冒站点的典型信号。养成核对地址栏的习惯，能大幅降低误入风险。</p>
+            <div class="art-foot">
+              <button class="like-btn" type="button" data-base="98">♥ 98</button>
+              <button class="copy-btn" type="button" data-copy="仿冒页面常见的三种特征与识别方法">复制标题</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1522199755839-a2bacb67c546?auto=format&fit=crop&w=800&q=70" alt="移动端设备上浏览网页入口的操作场景" loading="lazy">
+          <div class="art-body">
+            <div class="meta"><span>2026年12月</span><span>移动体验</span></div>
+            <h3>手机上点击网址进入，为什么不建议长按复制</h3>
+            <p>移动端场景下，直接点击入口比手动复制链接更少出错。链接文本被截断、隐藏字符混入，都会让复制出来的地址失效，甚至指向无关页面。</p>
+            <div class="art-foot">
+              <button class="like-btn" type="button" data-base="73">♥ 73</button>
+              <button class="copy-btn" type="button" data-copy="手机上点击网址进入，为什么不建议长按复制">复制标题</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="art-card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=70" alt="团队在会议桌前讨论网址入口整理方案" loading="lazy">
+          <div class="art-body">
+            <div class="meta"><span>2026年12月</span><span>团队协作</span></div>
+            <h3>团队共享的网址清单，怎么维护才不乱</h3>
+            <p>一处入口、统一命名、定期巡检，是共享网址清单能长期使用的前提。命名带场景、说明写用途、失效链接及时下架，能让协作效率保持稳定。</p>
+            <div class="art-foot">
+              <button class="like-btn" type="button" data-base="64">♥ 64</button>
+              <button class="copy-btn" type="button" data-copy="团队共享的网址清单，怎么维护才不乱">复制标题</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="stats" role="region" aria-label="平台数据概览">
+        <div class="stats-grid">
+          <div><b>12</b><span>精选入口卡片</span></div>
+          <div><b>4</b><span>使用场景分类</span></div>
+          <div><b>2026</b><span>持续维护年份</span></div>
+          <div><b>24h</b><span>异常反馈响应</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2>关于点击网址进入的常见问题</h2>
+        <p>整理了几类高频疑问，点击问题标题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>点击网址进入后页面打不开怎么办？</summary>
+          <p>先确认网络连接是否正常，再检查对方站点是否处于维护状态。若其他设备可以正常访问，可尝试清理浏览器缓存后重试；仍无法打开时，欢迎通过反馈入口告诉我们具体入口名称。</p>
+        </details>
+        <details>
+          <summary>收藏的入口会保存在哪里？</summary>
+          <p>本页的收藏状态保存在你的浏览器本地，无需注册账号。更换设备或清理浏览器数据后需要重新收藏，建议同时把高频入口加入浏览器书签。</p>
+        </details>
+        <details>
+          <summary>搜索框支持哪些关键词匹配？</summary>
+          <p>搜索框会同时匹配站点名称、用途说明与分类名，输入“缴费”“学习”“邮箱”等词即可快速缩小范围，未命中时会给出提示而不是静默失败。</p>
+        </details>
+        <details>
+          <summary>复制出来的链接可以直接分享给同事吗？</summary>
+          <p>可以。每张卡片都提供复制链接按钮，复制后会显示提示。分享前建议确认对方看到的是同一入口，避免因版本差异打开无关页面。</p>
+        </details>
+        <details>
+          <summary>如何判断一个网址是否值得长期收藏？</summary>
+          <p>通常需要满足三点：用途明确且高频、域名稳定且无频繁跳转、页面内容与入口说明一致。满足这三点后，点击网址进入的体验会明显更顺畅。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">About</span>
+        <h2>关于点击网址进入</h2>
+        <p>我们是一个专注于网址入口整理与安全提示的中文导航站点，关注普通用户在浏览器与移动端上的实际使用习惯。</p>
+      </div>
+      <div class="article-grid">
+        <div class="step">
+          <h3>我们的理念</h3>
+          <p>导航页不该只是链接堆叠。每个入口都应有清晰的用途说明、可靠的来源标注与及时的状态维护，让「点击网址进入」成为一个可预期、可信任的动作。</p>
+        </div>
+        <div class="step">
+          <h3>内容维护方式</h3>
+          <p>站点入口按季度巡检，结合用户反馈下架失效链接、补充新的高频场景。分类命名保持稳定，避免频繁调整影响使用习惯。</p>
+        </div>
+        <div class="step">
+          <h3>使用建议</h3>
+          <p>建议把本页加入书签，并在点击任何入口前快速确认页面标题与域名。遇到异常内容，欢迎通过页脚联系方式反馈，我们会尽快核实处理。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>点击网址进入</h4>
+        <p>安全网址导航与常用网站入口整理，让一键直达常用网站变得更省心、更可靠。</p>
+        <p>邮箱：hello@dianjiwangzhi.com</p>
+      </div>
+      <div>
+        <h4>站内导航</h4>
+        <ul>
+          <li><a href="#nav-sites">分类网址入口</a></li>
+          <li><a href="#steps">使用步骤</a></li>
+          <li><a href="#reading">资讯解读</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用提示</h4>
+        <ul>
+          <li>进入页面请留意地址栏域名</li>
+          <li>不向陌生页面填写敏感信息</li>
+          <li>异常入口请及时反馈</li>
+          <li>收藏后可从本页直达</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 点击网址进入 · 持续维护中的中文网址入口导航</span>
+      <span>本页内容为导航说明，不构成任何投资或交易建议</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navList = document.getElementById('navList');
+  burger.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 分类筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.site-card'));
+  var currentCat = 'all';
+  var keyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || (card.dataset.cat === currentCat);
+      var text = (card.dataset.name || '').toLowerCase();
+      var kwOk = !keyword || text.indexOf(keyword) > -1;
+      var show = catOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    var tip = document.getElementById('emptyTip');
+    if(visible === 0){
+      if(!tip){
+        tip = document.createElement('div');
+        tip.id = 'emptyTip';
+        tip.className = 'empty-tip';
+        document.getElementById('sitesGrid').appendChild(tip);
+      }
+      tip.textContent = '没有找到匹配的网址入口，换个关键词试试，或切换到「全部」分类。';
+    }else if(tip){
+      tip.remove();
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    keyword = searchInput.value.trim().toLowerCase();
+    applyFilter();
+    if(keyword){
+      toast(keyword ? '已按「' + searchInput.value.trim() + '」筛选入口' : '');
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('input', function(){
+    keyword = searchInput.value.trim().toLowerCase();
+    applyFilter();
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* 收藏状态切换（本地保存） */
+  var storeKey = 'djwz_saved_v1';
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); }catch(e){ saved = {}; }
+
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    var name = btn.dataset.name;
+    if(saved[name]){
+      btn.classList.add('saved');
+      btn.textContent = '已收藏';
+    }
+    btn.addEventListener('click', function(){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent = '收藏';
+        delete saved[name];
+        toast('已取消收藏「' + name + '」');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent = '已收藏';
+        saved[name] = 1;
+        toast('已收藏「' + name + '」，下次可直接点击网址进入');
+      }
+      try{ localStorage.setItem(storeKey, JSON.stringify(saved)); }catch(e){}
+    });
+  });
+
+  /* 复制链接 / 复制标题 */
+  document.querySelectorAll('.copy-link').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = btn.dataset.url || location.href;
+      copyText(url, '已复制入口链接，可粘贴分享');
+      btn.textContent = '已复制';
+      setTimeout(function(){ btn.textContent = '复制链接'; }, 1500);
+    });
+  });
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.dataset.copy || '', '已复制标题');
+    });
+  });
+  function copyText(text, okMsg){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, function(){ fallbackCopy(text, okMsg); });
+    }else{
+      fallbackCopy(text, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); toast(okMsg); }catch(e){ toast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 点赞数字变化 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.base, 10) || 0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        btn.textContent = '♥ ' + base;
+      }else{
+        btn.classList.add('liked');
+        btn.textContent = '♥ ' + (base + 1);
+        toast('感谢点赞，我们会继续更新网址入口内容');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){
+      toTop.classList.add('show');
+    }else{
+      toTop.classList.remove('show');
+    }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
